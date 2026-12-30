@@ -1,5 +1,9 @@
 # Changelog
 
+### Unreleased
+
+* [#40 - Don't evaluate the content of IMAGE and REMIND files as Python code](https://github.com/polca/wurst/issues/40)
+
 ### 0.5.3 (2025-11-09)
 
 * Allow writing Brightway databases with products and processes
