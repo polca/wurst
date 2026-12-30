@@ -1,6 +1,7 @@
 import collections
 import functools
 import operator
+from ast import literal_eval
 
 import numpy as np
 
@@ -47,9 +48,9 @@ def get_comma_separated_data(raw):
     data = data[:-1]
 
     # Remove newline characters and convert to list
-    data = eval(data.replace("\n", ""))
+    data = literal_eval(data.replace("\n", ""))
 
-    shape = tuple(eval(header[header.index("[") : header.index("]") + 1]))
+    shape = tuple(literal_eval(header[header.index("[") : header.index("]") + 1]))
     step_size = functools.reduce(operator.mul, shape) + 1
     years = np.array(data[::step_size], dtype=int)
 
@@ -71,8 +72,8 @@ def get_space_separated_data(raw):
     assert raw[-1].strip().endswith("];")
 
     header = raw[0].replace("= [", "").strip()
-    shape = tuple(eval(header[header.index("[") : header.index("]") + 1]))
-    data = [eval(line.strip().replace("  ", ",")) for line in raw[1:-1]]
+    shape = tuple(literal_eval(header[header.index("[") : header.index("]") + 1]))
+    data = [literal_eval(line.strip().replace("  ", ",")) for line in raw[1:-1]]
 
     if len(shape) == 1:
         step_size = 1
