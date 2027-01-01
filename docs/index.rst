@@ -53,7 +53,7 @@ Inventory matrices can be modified by multiplying or adding vectors, as in the `
         ]
         for exc in w.biosphere(ds, w.doesnt_contain_any('name', exclude_list)):
             # Modifies in place
-            w.rescale_exchage(exc, delta)
+            w.rescale_exchange(exc, delta)
 
 Internal data format
 --------------------
